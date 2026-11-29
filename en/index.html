@@ -391,8 +391,8 @@ footer .wrap { padding-block: 2.5rem 3rem; display: flex; justify-content: space
 .sk.wide { grid-column: span 2; }
 .sk.full { grid-column: 1 / -1; grid-row: span 2; }
 .sk.full img { object-position: 50% 50%; }
+.sk img[src$="ceu-lua-cheia.jpg"] { object-position: 50% 42%; }
 .sk { background: #05080B; }
-.sk img[src$="ceu-lua.jpg"] { object-fit: contain; background: #000; }
 .sk.big img { object-position: 50% 55%; }
 .skygrid + .skyvid { margin-top: 1rem; }
 .skyvid { position: relative; margin: 0; border-radius: var(--r); overflow: hidden; background: #05080B; border: 1px solid var(--line); }
@@ -404,7 +404,7 @@ footer .wrap { padding-block: 2.5rem 3rem; display: flex; justify-content: space
 .vbtn:focus-visible { outline: 2px solid var(--peach); outline-offset: 2px; }
 @media (max-width: 760px) { .sk.mw { grid-column: span 2; } }
 
-@media (max-width: 760px) { .skygrid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 10.5rem; } .sk.big { grid-row: auto; } .sk.n { grid-column: auto; } .sk.full { grid-row: auto; } }
+@media (max-width: 760px) { .skygrid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 10.5rem; } .sk.big { grid-row: auto; } .sk.n { grid-column: auto; } .sk.full { grid-row: auto; } .sk.sq { grid-row: span 2; } }
 
 /* Entrada ao rolar (só depois do primeiro ecrã) */
 @media (prefers-reduced-motion: no-preference) {
@@ -792,20 +792,20 @@ footer .wrap { padding-block: 2.5rem 3rem; display: flex; justify-content: space
       <div class="skygrid">
         <button class="shot sk tall" type="button" data-zoom data-t="The Milky Way over the coast" data-d="Zambujeira do Mar, 2024."><img src="../img/ceu-via-lactea.jpg" alt="The Milky Way over the rocks and beach at Zambujeira do Mar, at night" loading="lazy" width="1200" height="1515"><span>The Milky Way over the coast</span></button>
         <button class="shot sk wide tall big" type="button" data-zoom data-t="Moon over the sea" data-d="Zambujeira do Mar, 2024."><img src="../img/ceu-lua-mar.jpg" alt="Moon and stars over the sea, with moonlight reflected around a rock" loading="lazy" width="1600" height="1066"><span>Moon over the sea</span></button>
-        <button class="shot sk wide n" type="button" data-zoom data-t="The Heart Nebula" data-d="IC 1805, in the constellation Cassiopeia."><img src="../img/ceu-nebulosa.jpg" alt="The Heart Nebula in orange and blue tones over a field of stars" loading="lazy" width="1400" height="1386"><span>The Heart Nebula</span></button>
+        <button class="shot sk wide tall big sq" type="button" data-zoom data-t="Full Moon" data-d=""><img src="../img/ceu-lua-cheia.jpg" alt="Bright full Moon with a golden glow above the silhouette of a hill with houses" loading="lazy" width="1400" height="1387"><span>Full Moon</span></button>
         <button class="shot sk" type="button" data-zoom data-t="Moonrise" data-d="Santa Clara Dam, Alentejo."><img src="../img/ceu-nascer-lua.jpg" alt="Sequence of the moon rising over the horizon near the Santa Clara Dam" loading="lazy" width="1200" height="1199"><span>Moonrise</span></button>
-        <button class="shot sk wide" type="button" data-zoom data-t="Thunderstorm over the sea" data-d="Zambujeira do Mar."><img src="../img/ceu-trovoada.jpg" alt="Lightning over the sea at dusk, with rocks in the foreground, at Zambujeira do Mar" loading="lazy" width="1600" height="899"><span>Thunderstorm over the sea</span></button>
         <button class="shot sk mw" type="button" data-zoom data-t="Lunar halo" data-d="A ring of light formed by ice crystals in high clouds."><img src="../img/ceu-halo-lunar.jpg" alt="Full moon surrounded by a large ring of light, in a starry sky" loading="lazy" width="1400" height="933"><span>Lunar halo</span></button>
-        <button class="shot sk wide" type="button" data-zoom data-t="Comet" data-d=""><img src="../img/ceu-cometa.jpg" alt="Comet with a green coma and two tails over a field of stars" loading="lazy" width="1400" height="1121"><span>Comet</span></button>
+        <button class="shot sk wide n" type="button" data-zoom data-t="The Heart Nebula" data-d="IC 1805, in the constellation Cassiopeia."><img src="../img/ceu-nebulosa.jpg" alt="The Heart Nebula in orange and blue tones over a field of stars" loading="lazy" width="1400" height="1386"><span>The Heart Nebula</span></button>
         <button class="shot sk" type="button" data-zoom data-t="Elephant’s Trunk Nebula" data-d="IC 1396, in the constellation Cepheus."><img src="../img/ceu-tromba-elefante.jpg" alt="Red nebula with dark globules in a field of stars" loading="lazy" width="1400" height="1400"><span>Elephant’s Trunk Nebula</span></button>
         <button class="shot sk" type="button" data-zoom data-t="IC 2944 nebula" data-d="With Thackeray’s globules, the dark patches near the brightest stars."><img src="../img/ceu-ic2944.jpg" alt="Blue and golden nebula with small dark clouds near bright stars" loading="lazy" width="1400" height="1400"><span>IC 2944 nebula</span></button>
-        <button class="shot sk wide" type="button" data-zoom data-t="North America Nebula" data-d="NGC 7000, in the constellation Cygnus, starless."><img src="../img/ceu-america-norte.jpg" alt="Blue and golden nebula with dark dust lanes, starless" loading="lazy" width="1400" height="1400"><span>North America Nebula</span></button>
-        <button class="shot sk full" type="button" data-zoom data-t="Orion" data-d="The Horsehead and Flame nebulae, by the belt, and the Great Orion Nebula (M42)."><img src="../img/ceu-orion.jpg" alt="Panorama of the constellation Orion, with red nebulae and bright blue stars" loading="lazy" width="2000" height="1033"><span>Orion</span></button>
+        <button class="shot sk wide" type="button" data-zoom data-t="Thunderstorm over the sea" data-d="Zambujeira do Mar."><img src="../img/ceu-trovoada.jpg" alt="Lightning over the sea at dusk, with rocks in the foreground, at Zambujeira do Mar" loading="lazy" width="1600" height="899"><span>Thunderstorm over the sea</span></button>
+        <button class="shot sk wide" type="button" data-zoom data-t="Comet" data-d=""><img src="../img/ceu-cometa.jpg" alt="Comet with a green coma and two tails over a field of stars" loading="lazy" width="1400" height="1121"><span>Comet</span></button>
         <button class="shot sk" type="button" data-zoom data-t="Andromeda Galaxy" data-d="M31, with its satellite galaxies M32 and M110."><img src="../img/ceu-andromeda.jpg" alt="The tilted spiral Andromeda Galaxy in a field of stars" loading="lazy" width="1400" height="1295"><span>Andromeda Galaxy</span></button>
         <button class="shot sk" type="button" data-zoom data-t="Rho Ophiuchi and Antares" data-d="Dust and gas clouds by the star Antares, with the globular cluster M4."><img src="../img/ceu-rho-ophiuchi.jpg" alt="Blue, golden and dark clouds around bright stars, with a star cluster" loading="lazy" width="1400" height="1400"><span>Rho Ophiuchi and Antares</span></button>
+        <button class="shot sk wide" type="button" data-zoom data-t="North America Nebula" data-d="NGC 7000, in the constellation Cygnus, starless."><img src="../img/ceu-america-norte.jpg" alt="Blue and golden nebula with dark dust lanes, starless" loading="lazy" width="1400" height="1400"><span>North America Nebula</span></button>
+        <button class="shot sk full" type="button" data-zoom data-t="Orion" data-d="The Horsehead and Flame nebulae, by the belt, and the Great Orion Nebula (M42)."><img src="../img/ceu-orion.jpg" alt="Panorama of the constellation Orion, with red nebulae and bright blue stars" loading="lazy" width="2000" height="1033"><span>Orion</span></button>
         <button class="shot sk mw" type="button" data-zoom data-t="California Nebula" data-d="NGC 1499, in the constellation Perseus."><img src="../img/ceu-california.jpg" alt="Elongated golden and blue nebula in a field of stars" loading="lazy" width="1400" height="1401"><span>California Nebula</span></button>
-        <button class="shot sk mw" type="button" data-zoom data-t="Rosette Nebula" data-d="NGC 2237, in the constellation Monoceros, in hydrogen-alpha and starless."><img src="../img/ceu-roseta.jpg" alt="Rose-shaped nebula in black and white on a dark background" loading="lazy" width="1400" height="1400"><span>Rosette Nebula</span></button>
-        <button class="shot sk wide" type="button" data-zoom data-t="Moon" data-d="With its seas and craters in view."><img src="../img/ceu-lua.jpg" alt="Nearly full Moon on a black background, with its seas and craters visible" loading="lazy" width="1600" height="1066"><span>Moon</span></button>
+        <button class="shot sk wide" type="button" data-zoom data-t="Rosette Nebula" data-d="NGC 2237, in the constellation Monoceros, in hydrogen-alpha and starless."><img src="../img/ceu-roseta.jpg" alt="Rose-shaped nebula in black and white on a dark background" loading="lazy" width="1400" height="1400"><span>Rosette Nebula</span></button>
       </div>
       <figure class="skyvid rv">
         <video id="skyvid" src="../img/ceu-mertola.mp4" poster="../img/ceu-mertola.jpg" muted loop playsinline preload="none" width="1280" height="854" aria-label="Timelapse of the Milky Way moving over ruins in Mértola"></video>
