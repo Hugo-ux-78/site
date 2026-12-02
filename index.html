@@ -271,6 +271,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .shot { all: unset; box-sizing: border-box; position: relative; border-radius: var(--r); overflow: hidden; cursor: zoom-in; background: var(--card); border: 1px solid var(--line); }
 .shot:focus-visible { outline: 2px solid var(--peach); outline-offset: 3px; }
 .shot.w { grid-column: span 2; } .shot.t { grid-row: span 2; }
+.shot img[src$="foto-gps-cuidados.jpg"] { object-position: 35% 50%; }
 .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .5s; filter: saturate(.95); }
 .shot:hover img { transform: scale(1.06); filter: none; }
 .shot span { position: absolute; inset: auto 0 0 0; padding: 2.4rem 1rem .9rem; font-size: .85rem; font-weight: 500; background: linear-gradient(transparent, rgba(5,8,11,.88)); color: #F2F6F8; }
@@ -493,7 +494,7 @@ footer .wrap { padding-block: 2.5rem 3rem; display: flex; justify-content: space
           <p>Integrei o Núcleo de Integração de Cuidados e sou promotor interno da Telessaúde da ULSLA. Em novembro de 2026, passei a integrar o Conselho de Gestão do projeto piloto do CED DCC, como enfermeiro coordenador.</p>
         </div>
         <div class="card stat rv"><b class="grad" data-count="25" data-suffix="+">25+</b><span>Anos de enfermagem, do hospital ao domicílio</span></div>
-        <div class="card stat rv"><b data-count="62">62</b><span>Intervenções em congressos, encontros e formações desde 2018</span></div>
+        <div class="card stat rv"><b data-count="63">63</b><span>Intervenções em congressos, encontros e formações desde 2018</span></div>
         <div class="card stat rv"><b data-count="527">527</b><span>Pessoas no estudo sobre sintomas na multimorbilidade</span></div>
         <div class="card stat rv"><b class="grad" data-count="3">3</b><span>Livros como co-coordenador ou autor de capítulos</span></div>
         <div class="card now rv"><h3>Atualmente</h3><ul>
@@ -662,7 +663,7 @@ footer .wrap { padding-block: 2.5rem 3rem; display: flex; justify-content: space
   <section class="sec" id="intervencoes" aria-labelledby="h-int">
     <div class="wrap">
       <div class="head">
-        <div><p class="k">Intervenções</p><h2 id="h-int">Congressos <span class="grad">e encontros</span></h2><p class="sub">62 participações de 2018 a 2026: orador, painéis, workshops, pósteres, organização e formação.</p></div>
+        <div><p class="k">Intervenções</p><h2 id="h-int">Congressos <span class="grad">e encontros</span></h2><p class="sub">63 participações de 2018 a 2026: orador, painéis, workshops, pósteres, organização e formação.</p></div>
         <div class="chips" role="group" aria-label="Filtrar por ano" id="talkfilter">
           <button class="chip" type="button" data-f="all" aria-pressed="true">Todas<small></small></button>
           <button class="chip" type="button" data-f="2026" aria-pressed="false">2026<small></small></button>
@@ -674,6 +675,7 @@ footer .wrap { padding-block: 2.5rem 3rem; display: flex; justify-content: space
         </div>
       </div>
       <div class="talks" id="talks">
+        <article class="card talk" data-y="2026"><div class="m"><span>2 dez. 2026 · ULS de Santa Maria</span><span class="r">Workshop</span></div><h3>O GPS dos Cuidados — O enfermeiro como gestor de caso e a navegação na complexidade</h3><p>Curso pré-congresso do 1.º Congresso de Enfermagem da ULS de Santa Maria, «Enfermagem que nos Transforma», com Dulce Ferreira e Andreia Rocha.</p></article>
         <article class="card talk" data-y="2026"><div class="m"><span>6 nov. 2026 · Vila Nova de Gaia</span><span class="r">Orador</span></div><h3>Gestão de caso: um modelo de integração assente nas competências do enfermeiro gestor de caso</h3><p>I Congresso Nacional da APEE, sessão «Cuidar sem barreiras: integração, transição e continuidade de cuidados».</p></article>
         <article class="card talk" data-y="2026"><div class="m"><span>8 out. 2026 · Lisboa</span><span class="r">Orador</span></div><h3>Cuidados domiciliários: modelos de negócio e clínicas lideradas por enfermeiros</h3><p>16.º Congresso Internacional da APEGEL e 2.º Seminário Ibero-Americano de Empreendedores em Enfermagem, pela Ordem dos Enfermeiros.</p></article>
         <article class="card talk" data-y="2026"><div class="m"><span>1–2 out. 2026 · Campo Maior e Elvas</span><span class="r b">Organização</span></div><h3>VI Encontro Nacional e I Encontro Ibérico de Integração de Cuidados</h3><p>Comissão organizadora, workshop «Coordenação entre a Saúde e as ERPI» e lançamento do Handbook de Gestão de Caso.</p></article>
@@ -745,6 +747,7 @@ footer .wrap { padding-block: 2.5rem 3rem; display: flex; justify-content: space
     <div class="wrap">
       <div class="head"><div><p class="k">Em imagens</p><h2 id="h-img">Momentos <span class="grad">de 2023 a 2026</span></h2><p class="sub">Toque numa fotografia para a ampliar. Use as setas para navegar.</p></div></div>
       <div class="gallery" id="gallery">
+        <button class="shot w t" type="button" data-zoom data-t="O GPS dos Cuidados" data-d="Workshop no curso pré-congresso do 1.º Congresso de Enfermagem da ULS de Santa Maria, dezembro de 2026."><img src="img/foto-gps-cuidados.jpg" alt="Hugo Mendonça a apresentar o workshop O GPS dos Cuidados a uma sala de participantes" loading="lazy"><span>O GPS dos Cuidados</span></button>
         <button class="shot t" type="button" data-zoom data-t="2.º Summit dos Países de Língua Portuguesa" data-d="Rio de Janeiro, maio de 2026, pela Ordem dos Enfermeiros."><img src="img/foto-rio-orador.jpg" alt="2.º Summit dos Países de Língua Portuguesa" loading="lazy"><span>2.º Summit dos Países de Língua Portuguesa</span></button>
         <button class="shot w t" type="button" data-zoom data-t="Os troféus do IMPULSO" data-d="Prémios IMPULSO 2026."><img src="img/foto-impulso-trofeus.jpg" alt="Os troféus do IMPULSO" loading="lazy"><span>Os troféus do IMPULSO</span></button>
         <button class="shot t" type="button" data-zoom data-t="Rio de Janeiro" data-d="2.º Summit de Integração de Cuidados, comissão organizadora e científica."><img src="img/foto-rio-summit.jpg" alt="Rio de Janeiro" loading="lazy"><span>Rio de Janeiro</span></button>
