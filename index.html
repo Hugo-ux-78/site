@@ -167,7 +167,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .stat span { color: var(--muted); font-size: .9rem; line-height: 1.4; }
 .now { grid-column: span 2; padding: 1.6rem; }
 .proj { grid-column: 1 / -1; padding: 1.5rem 1.8rem; display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
-.proj h3 { font-size: 1.15rem; font-weight: 500; line-height: 1.3; margin: 0 0 .25rem; }
+.proj h3 { font-size: 1.15rem; font-weight: 500; line-height: 1.3; margin: .55rem 0 .25rem; }
+.proj .plogo { flex: none; width: clamp(120px, 16vw, 168px); height: auto; border-radius: 14px; }
+.proj > div { flex: 1 1 18rem; min-width: 0; }
+.proj .pbadge { display: inline-block; }
+@media (max-width: 560px) { .proj { flex-direction: column; align-items: flex-start; } .proj .plogo { width: 160px; } .proj > div { flex: none; width: 100%; } }
 .proj p { margin: 0; color: var(--muted); font-size: .92rem; }
 .pbadge { flex: none; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--peach); background: var(--peach-soft); border-radius: 999px; padding: .35rem .8rem; }
 
@@ -537,7 +541,7 @@ html.anim .tl li:not(.lit) .when { opacity: .5; }
           <li>Vogal da direção da PAFIC</li>
           <li>Grupo de trabalho da DGS sobre a doença crónica</li>
         </ul></div>
-        <div class="card proj rv"><span class="pbadge">Projeto piloto</span><div><h3>CED DCC — Centro de Elevado Desempenho Doença Crónica Complexa</h3><p>ULS do Litoral Alentejano. Enfermeiro coordenador no Conselho de Gestão do projeto piloto, desde novembro de 2026.</p></div></div>
+        <div class="card proj rv"><img class="plogo" src="img/logo-ced-dcc.jpg" alt="Logótipo do CED DCC, Centro de Elevado Desempenho para a Pessoa com Doença Crónica Complexa" width="640" height="549" loading="lazy"><div><span class="pbadge">Projeto piloto</span><h3>CED DCC — Centro de Elevado Desempenho para a Pessoa com Doença Crónica Complexa</h3><p>ULS do Litoral Alentejano. Enfermeiro coordenador no Conselho de Gestão do projeto piloto, desde novembro de 2026.</p></div></div>
       </div>
     </div>
   </section>
