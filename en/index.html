@@ -407,6 +407,40 @@ footer .wrap { padding-block: 2.5rem 3rem; display: flex; justify-content: space
 
 @media (max-width: 760px) { .skygrid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 10.5rem; } .sk.big { grid-row: auto; } .sk.n { grid-column: auto; } .sk.full { grid-row: auto; } .sk.sq { grid-row: span 2; } }
 
+
+/* Secção noturna com céu estrelado */
+#ceu { --night: #0A1222; --night-2: #111C33; isolation: isolate; color: #E8EEF6;
+  margin-inline: clamp(4px, 1.2vw, 18px); border-radius: clamp(24px, 3vw, 40px); clip-path: inset(0 round clamp(24px, 3vw, 40px));
+  background:
+    radial-gradient(1100px 520px at 80% 6%, rgba(119,102,227,.20), transparent 70%),
+    radial-gradient(900px 520px at 8% 58%, rgba(28,159,144,.13), transparent 70%),
+    radial-gradient(800px 480px at 90% 96%, rgba(233,121,74,.10), transparent 70%),
+    linear-gradient(180deg, var(--night) 0%, var(--night-2) 50%, var(--night) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+#ceu > .wrap { position: relative; z-index: 1; }
+#ceu .stars { position: sticky; top: 0; display: block; width: 100%; height: 100vh; margin-bottom: -100vh; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.8s ease; }
+#ceu .stars.on { opacity: 1; }
+#ceu .k { color: #7FD8CB; }
+#ceu .head h2 { color: #F2F6FB; }
+#ceu .head .sub { color: #A9B7C8; }
+#ceu .shot, #ceu .skyvid { border-color: rgba(255,255,255,.08); box-shadow: 0 18px 40px -24px rgba(0,0,0,.7); }
+#ceu .shot:focus-visible { outline-color: #7FD8CB; }
+
+/* Percurso: linha desenhada ao descer, com ponta luminosa */
+.tl .track-l { overflow: visible; }
+.tl .fill { height: 0; transform: none !important; border-radius: 2px; }
+.tl .fill::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 25%, var(--lilac) 45%, transparent 72%); box-shadow: 0 0 14px 4px color-mix(in srgb, var(--lilac) 45%, transparent); opacity: 0; transition: opacity .4s; }
+.tl.drawing .fill::after { opacity: 1; }
+html.anim .tl li > div, html.anim .tl .when { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), color .4s; }
+html.anim .tl li:not(.lit) > div { opacity: .45; transform: translateX(8px); }
+html.anim .tl li:not(.lit) .when { opacity: .5; }
+.tl li.lit::before { transition: border-color .4s, background .4s, box-shadow .6s; }
+.tl li.pop::after { content: ""; position: absolute; left: calc(6.4rem - 6px); top: 1.55rem; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--teal); animation: tlping 1.2s cubic-bezier(.2,.7,.2,1) forwards; pointer-events: none; }
+@keyframes tlping { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
+@media (max-width: 560px) { .tl li.pop::after { left: calc(4.4rem - 6px); } }
+@media (prefers-reduced-motion: reduce) { html.anim .tl li > div, html.anim .tl .when { opacity: 1 !important; transform: none !important; } .tl li.pop::after { display: none; } .tl .fill::after { display: none; } }
+
 /* Entrada ao rolar (só depois do primeiro ecrã) */
 @media (prefers-reduced-motion: no-preference) {
   .rv { transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .9s; }
@@ -866,6 +900,7 @@ footer .wrap { padding-block: 2.5rem 3rem; display: flex; justify-content: space
 <script>
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('anim');
   var fine = matchMedia('(pointer: fine)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -997,13 +1032,32 @@ footer .wrap { padding-block: 2.5rem 3rem; display: flex; justify-content: space
     t.addEventListener('click', function () { tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; }); fillTimeline(); });
     t.addEventListener('keydown', function (e) { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; var i = tabs.indexOf(t), n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click(); });
   });
+  var tlRaf = null;
   function fillTimeline() {
     $$('.tl').forEach(function (tl) {
       if (tl.closest('[hidden]')) return;
       var r = tl.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .6 - r.top) / r.height));
-      var fill = $('.fill', tl); if (fill) fill.style.transform = 'scaleY(' + (reduce ? 1 : p) + ')';
-      $$('li', tl).forEach(function (li) { li.classList.toggle('lit', reduce || li.getBoundingClientRect().top < innerHeight * .6); });
+      tl._target = reduce ? 1 : p;
+      if (tl._cur === undefined) tl._cur = reduce ? 1 : 0;
+      $$('li', tl).forEach(function (li) {
+        var on = reduce || li.getBoundingClientRect().top < innerHeight * .6;
+        if (on && !li.classList.contains('lit') && !reduce) { li.classList.add('pop'); setTimeout(function () { li.classList.remove('pop'); }, 1300); }
+        li.classList.toggle('lit', on);
+      });
     });
+    if (!tlRaf) tlRaf = requestAnimationFrame(stepTimeline);
+  }
+  function stepTimeline() {
+    tlRaf = null; var moving = false;
+    $$('.tl').forEach(function (tl) {
+      if (tl._target === undefined) return;
+      var d = tl._target - tl._cur;
+      tl._cur = Math.abs(d) < .001 ? tl._target : tl._cur + d * .12;
+      if (tl._cur !== tl._target) moving = true;
+      var fill = $('.fill', tl); if (fill) fill.style.height = (tl._cur * 100).toFixed(2) + '%';
+      tl.classList.toggle('drawing', tl._cur > .01 && tl._cur < .995);
+    });
+    if (moving) tlRaf = requestAnimationFrame(stepTimeline);
   }
 
   // Galeria
@@ -1061,6 +1115,84 @@ footer .wrap { padding-block: 2.5rem 3rem; display: flex; justify-content: space
   if (!reduce && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { es.forEach(function (e) { if (user) return; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .35 }).observe(v);
   }
+})();
+
+// Céu estrelado na secção «O céu que fotografo»: estrelas a cintilar e, de vez em quando, uma estrela cadente
+(function () {
+  var sec = document.getElementById('ceu'); if (!sec || !window.HTMLCanvasElement) return;
+  var cv = document.createElement('canvas'); cv.className = 'stars'; cv.setAttribute('aria-hidden', 'true');
+  sec.insertBefore(cv, sec.firstChild);
+  var ctx = cv.getContext('2d'); if (!ctx) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, FH = 0, dpr = 1, stars = [], meteor = null, nextMeteor = 0, visible = false, raf = null, last = 0;
+  var tints = ['255,255,255', '255,255,255', '255,255,255', '205,218,255', '255,234,210', '196,240,232'];
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function build() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = sec.clientWidth; H = innerHeight; FH = H * 1.6;
+    cv.style.height = H + 'px'; cv.style.marginBottom = -H + 'px';
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.min(300, Math.round(W * FH / (W < 700 ? 4200 : 6500)));
+    stars = [];
+    for (var k = 0; k < n; k++) {
+      var big = Math.random() < .06;
+      stars.push({ x: Math.random() * W, y: Math.random() * FH, r: big ? rnd(1.1, 1.7) : rnd(.35, 1.05),
+        a: big ? rnd(.7, .95) : rnd(.28, .78), sp: rnd(.25, .85), ph: Math.random() * 6.283, tw: rnd(.15, .45),
+        c: tints[(Math.random() * tints.length) | 0], depth: big ? .16 : rnd(.04, .11) });
+    }
+    draw(performance.now());
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var off = -sec.getBoundingClientRect().top, time = t / 1000;
+    for (var k = 0; k < stars.length; k++) {
+      var st = stars[k], al = reduce ? st.a : st.a * (1 - st.tw + st.tw * (.5 + .5 * Math.sin(time * st.sp + st.ph)));
+      var y = ((st.y - off * st.depth) % FH + FH) % FH; if (y > H + 6) continue;
+      if (st.r > 1.05) {
+        var g = ctx.createRadialGradient(st.x, y, 0, st.x, y, st.r * 4);
+        g.addColorStop(0, 'rgba(' + st.c + ',' + (al * .5).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + st.c + ',0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(st.x, y, st.r * 4, 0, 6.283); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(' + st.c + ',' + al.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(st.x, y, st.r, 0, 6.283); ctx.fill();
+    }
+    if (meteor) {
+      var q = (t - meteor.t0) / meteor.dur;
+      if (q >= 1) meteor = null; else {
+        var e = 1 - Math.pow(1 - q, 3), hx = meteor.x + meteor.dx * e, hy = meteor.y + meteor.dy * e;
+        var len = 120 * (1 - q * .4), ang = Math.atan2(meteor.dy, meteor.dx), tx = hx - Math.cos(ang) * len, ty = hy - Math.sin(ang) * len;
+        var fade = q < .15 ? q / .15 : (1 - q) / .85;
+        var lg = ctx.createLinearGradient(tx, ty, hx, hy);
+        lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(236,241,255,' + (.8 * fade).toFixed(3) + ')');
+        ctx.strokeStyle = lg; ctx.lineWidth = 1.3; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,' + (.9 * fade).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(hx, hy, 1.2, 0, 6.283); ctx.fill();
+      }
+    }
+  }
+  function loop(t) {
+    raf = null; if (!visible || document.hidden) return;
+    if (t - last > 30) {
+      last = t;
+      if (!meteor && t > nextMeteor) {
+        var dir = Math.random() < .5 ? 1 : -1;
+        meteor = { t0: t, dur: rnd(1000, 1400), x: rnd(W * .2, W * .8), y: rnd(H * .08, H * .4), dx: dir * rnd(220, 360), dy: rnd(90, 160) };
+        nextMeteor = t + rnd(10000, 18000);
+      }
+      draw(t);
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  function start() { if (!raf && !reduce) raf = requestAnimationFrame(loop); }
+  build(); requestAnimationFrame(function () { cv.classList.add('on'); });
+  nextMeteor = performance.now() + rnd(3500, 6000);
+  var rt, lw = innerWidth;
+  addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (innerWidth !== lw || Math.abs(innerHeight - H) > 120) { lw = innerWidth; build(); } }, 200); });
+  if (reduce) { addEventListener('scroll', function () { draw(0); }, { passive: true }); return; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(sec);
+  else { visible = true; start(); }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
 })();
 </script>
 </body>
